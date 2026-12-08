@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { BlogPost } from "@/lib/blog";
 import { postHref } from "@/lib/blog";
+import { formatDate } from "@/utils/date";
 
 export function BlogPostList({ posts }: { posts: BlogPost[] }) {
   return (
@@ -57,7 +58,7 @@ export function BlogPostList({ posts }: { posts: BlogPost[] }) {
 
             <ul className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
               <li>{post.author}</li>
-              <li>{post.date}</li>
+              <li>{formatDate(post.date)}</li>
               <li>{post.categories.join(", ")}</li>
               <li>
                 {post.comments} Comment{post.comments === 1 ? "" : "s"}

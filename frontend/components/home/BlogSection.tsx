@@ -1,7 +1,12 @@
+"use client";
+
 import Image from "next/image";
-import { blogPosts, postHref } from "@/lib/blog";
+import { postHref } from "@/lib/blog";
+import { usePosts } from "@/hooks/api/use-posts";
+import { formatDate } from "@/utils/date";
 
 export function BlogSection() {
+  const { posts, isLoading, error } = usePosts();
   return (
     <section className="bg-[#fafafa] py-14 md:py-20">
       <div className="mx-auto max-w-300 px-5">
@@ -16,7 +21,7 @@ export function BlogSection() {
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.slice(0, 6).map((post) => (
+          {posts.slice(0, 6).map((post) => (
             <article key={post.id} className="group bg-white">
               <a
                 href={postHref(post)}
@@ -32,7 +37,7 @@ export function BlogSection() {
               </a>
               <div className="p-6">
                 <p className="text-[12px] text-muted">
-                  {post.date}
+                  {formatDate(post.date)}
                   <span className="mx-1.5">|</span>
                   {post.author}
                 </p>
